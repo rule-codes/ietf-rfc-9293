@@ -11,14 +11,14 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 9293", targets: ["RFC 9293"]),
+        .library(name: "IETF RFC 9293", targets: ["IETF RFC 9293"]),
         .library(
-            name: "RFC 9293 Standard Library Integration",
-            targets: ["RFC 9293 Standard Library Integration"]
+            name: "IETF RFC 9293 Standard Library Integration",
+            targets: ["IETF RFC 9293 Standard Library Integration"]
         ),
         .library(
-            name: "RFC 9293 Foundation Integration",
-            targets: ["RFC 9293 Foundation Integration"]
+            name: "IETF RFC 9293 Foundation Integration",
+            targets: ["IETF RFC 9293 Foundation Integration"]
         ),
     ],
     traits: [
@@ -40,7 +40,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 9293",
+            name: "IETF RFC 9293",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
@@ -53,22 +53,22 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 9293 Standard Library Integration",
+            name: "IETF RFC 9293 Standard Library Integration",
             dependencies: [
-                .target(name: "RFC 9293"),
+                .target(name: "IETF RFC 9293"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .target(
-            name: "RFC 9293 Foundation Integration",
+            name: "IETF RFC 9293 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 9293")
+                .target(name: "IETF RFC 9293")
             ]
         ),
         .testTarget(
-            name: "RFC 9293 Tests",
+            name: "IETF RFC 9293 Tests",
             dependencies: [
-                .target(name: "RFC 9293"),
+                .target(name: "IETF RFC 9293"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
                 .product(name: "RFC 791 Standard Library Integration", package: "ietf-rfc-791"),
@@ -79,18 +79,18 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 9293 Standard Library Integration Tests",
+            name: "IETF RFC 9293 Standard Library Integration Tests",
             dependencies: [
-                .target(name: "RFC 9293"),
-                .target(name: "RFC 9293 Standard Library Integration"),
+                .target(name: "IETF RFC 9293"),
+                .target(name: "IETF RFC 9293 Standard Library Integration"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(
-            name: "RFC 9293 Foundation Integration Tests",
+            name: "IETF RFC 9293 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 9293"),
-                .target(name: "RFC 9293 Foundation Integration"),
+                .target(name: "IETF RFC 9293"),
+                .target(name: "IETF RFC 9293 Foundation Integration"),
             ]
         ),
     ],
