@@ -6,7 +6,7 @@ import Testing
 struct `IETF.RFC.9293.Segment Tests` {
 
     private static func header(
-        flags: IETF.RFC.`9293`.`3`.`1`.Flags,
+        flags: IETF.RFC.`9293`.`3`.`1`.Control,
         sequenceNumber: IETF.RFC.`9293`.SequenceNumber = .init(rawValue: 1000)
     ) -> IETF.RFC.`9293`.`3`.`1`.Header {
         IETF.RFC.`9293`.`3`.`1`.Header(

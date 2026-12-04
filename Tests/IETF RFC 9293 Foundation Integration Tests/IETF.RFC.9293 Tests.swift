@@ -4,7 +4,7 @@ import IETF_RFC_9293_Foundation_Integration
 import Testing
 
 @Suite
-struct `IETF.RFC.9293 Codable Tests` {
+struct `IETF.RFC.9293 Tests` {
 
     @Test
     func `a port codes as its number`() throws {
@@ -45,11 +45,11 @@ struct `IETF.RFC.9293 Codable Tests` {
 
     @Test
     func `control flags code as one control field`() throws {
-        let flags: IETF.RFC.`9293`.`3`.`1`.Flags = [.syn, .ack]
+        let flags: IETF.RFC.`9293`.`3`.`1`.Control = [.syn, .ack]
         let encoded = try JSONEncoder().encode(flags)
 
         #expect(String(decoding: encoded, as: UTF8.self) == "18")
-        #expect(try JSONDecoder().decode(IETF.RFC.`9293`.`3`.`1`.Flags.self, from: encoded) == flags)
+        #expect(try JSONDecoder().decode(IETF.RFC.`9293`.`3`.`1`.Control.self, from: encoded) == flags)
     }
 
     @Test

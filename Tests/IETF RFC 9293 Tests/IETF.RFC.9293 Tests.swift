@@ -2,7 +2,7 @@ import IETF_RFC_9293
 import Testing
 
 @Suite
-struct `IETF.RFC.9293 Constants Tests` {
+struct `IETF.RFC.9293 Tests` {
 
     @Test
     func `tcp is protocol number six`() {

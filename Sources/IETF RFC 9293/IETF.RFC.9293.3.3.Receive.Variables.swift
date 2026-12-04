@@ -1,8 +1,3 @@
-extension IETF.RFC.`9293`.`3`.`3` {
-
-    public enum Receive {}
-}
-
 extension IETF.RFC.`9293`.`3`.`3`.Receive {
 
     public struct Variables: Hashable, Sendable {

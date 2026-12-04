@@ -2,7 +2,7 @@ import IETF_RFC_9293
 import Testing
 
 @Suite
-struct `IETF.RFC.9293.3.3 Sequence Variables Tests` {
+struct `IETF.RFC.9293.3.3 Tests` {
 
     @Test
     func `send variables start one past the initial send sequence`() {

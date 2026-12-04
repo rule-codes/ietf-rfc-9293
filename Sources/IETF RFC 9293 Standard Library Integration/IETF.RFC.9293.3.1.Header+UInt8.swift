@@ -9,7 +9,7 @@ extension IETF.RFC.`9293`.`3`.`1`.Header {
         destinationPort: IETF.RFC.`9293`.Port,
         sequenceNumber: IETF.RFC.`9293`.SequenceNumber,
         acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber,
-        flags: IETF.RFC.`9293`.`3`.`1`.Flags,
+        flags: IETF.RFC.`9293`.`3`.`1`.Control,
         window: UInt16,
         checksum: UInt16,
         urgentPointer: UInt16,

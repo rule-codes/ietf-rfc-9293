@@ -22,39 +22,6 @@ extension IETF.RFC.`9293`.`3`.`2` {
     }
 }
 
-extension IETF.RFC.`9293`.`3`.`2` {
-
-    public enum SACK {}
-}
-
-extension IETF.RFC.`9293`.`3`.`2`.SACK {
-
-    public struct Block: Hashable, Sendable {
-
-        public let leftEdge: IETF.RFC.`9293`.SequenceNumber
-
-        public let rightEdge: IETF.RFC.`9293`.SequenceNumber
-
-        public init(leftEdge: IETF.RFC.`9293`.SequenceNumber, rightEdge: IETF.RFC.`9293`.SequenceNumber) {
-            self.leftEdge = leftEdge
-            self.rightEdge = rightEdge
-        }
-    }
-}
-
-extension IETF.RFC.`9293`.`3`.`2`.Option {
-
-    public enum Kind: UInt8, Hashable, Sendable {
-        case endOfOptionList = 0
-        case noOperation = 1
-        case maximumSegmentSize = 2
-        case windowScale = 3
-        case sackPermitted = 4
-        case sack = 5
-        case timestamps = 8
-    }
-}
-
 extension IETF.RFC.`9293`.`3`.`2`.Option {
 
     public var kind: UInt8 {

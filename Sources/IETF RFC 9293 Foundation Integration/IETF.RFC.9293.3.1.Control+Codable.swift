@@ -1,6 +1,6 @@
 public import IETF_RFC_9293
 
-extension IETF.RFC.`9293`.`3`.`1`.Flags: Encodable, Decodable {
+extension IETF.RFC.`9293`.`3`.`1`.Control: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()

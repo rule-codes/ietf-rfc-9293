@@ -1,6 +1,6 @@
 extension IETF.RFC.`9293`.`3`.`1` {
 
-    public struct Flags: OptionSet, Hashable, Sendable {
+    public struct Control: OptionSet, Hashable, Sendable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {
@@ -9,7 +9,7 @@ extension IETF.RFC.`9293`.`3`.`1` {
     }
 }
 
-extension IETF.RFC.`9293`.`3`.`1`.Flags {
+extension IETF.RFC.`9293`.`3`.`1`.Control {
 
     public static let fin = Self(rawValue: 1 << 0)
 
@@ -28,7 +28,7 @@ extension IETF.RFC.`9293`.`3`.`1`.Flags {
     public static let cwr = Self(rawValue: 1 << 7)
 }
 
-extension IETF.RFC.`9293`.`3`.`1`.Flags {
+extension IETF.RFC.`9293`.`3`.`1`.Control {
 
     public static let none = Self([])
 
@@ -37,7 +37,7 @@ extension IETF.RFC.`9293`.`3`.`1`.Flags {
     public static let finAck: Self = [.fin, .ack]
 }
 
-extension IETF.RFC.`9293`.`3`.`1`.Flags: CustomStringConvertible {
+extension IETF.RFC.`9293`.`3`.`1`.Control: CustomStringConvertible {
     public var description: String {
         var parts: [String] = []
         if contains(.cwr) { parts.append("CWR") }

@@ -13,7 +13,7 @@
             IETF.RFC.`9293`.SequenceNumber.serialize(header.sequenceNumber, into: &buffer)
             IETF.RFC.`9293`.SequenceNumber.serialize(header.acknowledgmentNumber, into: &buffer)
             IETF.RFC.`9293`.`3`.`1`.DataOffset.serialize(header.dataOffset, into: &buffer)
-            IETF.RFC.`9293`.`3`.`1`.Flags.serialize(header.flags, into: &buffer)
+            IETF.RFC.`9293`.`3`.`1`.Control.serialize(header.flags, into: &buffer)
             buffer.append(Byte(bitPattern: UInt8(truncatingIfNeeded: header.window >> 8)))
             buffer.append(Byte(bitPattern: UInt8(truncatingIfNeeded: header.window)))
             buffer.append(Byte(bitPattern: UInt8(truncatingIfNeeded: header.checksum >> 8)))

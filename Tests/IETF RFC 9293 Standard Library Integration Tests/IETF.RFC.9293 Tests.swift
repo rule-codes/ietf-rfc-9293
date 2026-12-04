@@ -4,7 +4,7 @@ import IETF_RFC_9293_Standard_Library_Integration
 import Testing
 
 @Suite
-struct `IETF.RFC.9293 UInt8 Forwarder Tests` {
+struct `IETF.RFC.9293 Tests` {
 
     @Test
     func `a segment accepts its data as unsigned bytes`() {

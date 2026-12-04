@@ -36,11 +36,11 @@ extension IETF.RFC.`9293`.`3`.`1`.DataOffset {
 
 extension IETF.RFC.`9293`.`3`.`1`.DataOffset {
 
-    public static func fromHeaderLength(_ bytes: Int) throws(Error) -> Self {
+    public static func fromHeaderLength(_ bytes: UInt8) throws(Error) -> Self {
         guard bytes >= 20 else { throw .valueTooSmall }
         guard bytes <= 60 else { throw .valueTooLarge }
         guard bytes % 4 == 0 else { throw .notAligned }
-        return Self(__unchecked: (), rawValue: UInt8(bytes / 4))
+        return Self(__unchecked: (), rawValue: bytes / 4)
     }
 }
 

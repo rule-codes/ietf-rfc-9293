@@ -14,7 +14,7 @@ extension IETF.RFC.`9293`.`3`.`1` {
 
         public let dataOffset: DataOffset
 
-        public let flags: Flags
+        public let flags: Control
 
         public let window: UInt16
 
@@ -31,7 +31,7 @@ extension IETF.RFC.`9293`.`3`.`1` {
             sequenceNumber: IETF.RFC.`9293`.SequenceNumber,
             acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber,
             dataOffset: DataOffset,
-            flags: Flags,
+            flags: Control,
             window: UInt16,
             checksum: UInt16,
             urgentPointer: UInt16,
@@ -54,7 +54,7 @@ extension IETF.RFC.`9293`.`3`.`1` {
             destinationPort: IETF.RFC.`9293`.Port,
             sequenceNumber: IETF.RFC.`9293`.SequenceNumber,
             acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber,
-            flags: Flags,
+            flags: Control,
             window: UInt16,
             checksum: UInt16,
             urgentPointer: UInt16,
@@ -63,7 +63,8 @@ extension IETF.RFC.`9293`.`3`.`1` {
             let padded = options + [Byte](repeating: Byte(bitPattern: 0), count: (4 - options.count % 4) % 4)
             let dataOffset: DataOffset
             do throws(DataOffset.Error) {
-                dataOffset = try .fromHeaderLength(20 + padded.count)
+                guard let headerLength = UInt8(exactly: 20 + padded.count) else { throw .valueTooLarge }
+                dataOffset = try .fromHeaderLength(headerLength)
             } catch {
                 throw .optionsTooLong
             }
@@ -92,7 +93,7 @@ extension IETF.RFC.`9293`.`3`.`1`.Header {
         destinationPort: IETF.RFC.`9293`.Port,
         sequenceNumber: IETF.RFC.`9293`.SequenceNumber,
         acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber,
-        flags: IETF.RFC.`9293`.`3`.`1`.Flags,
+        flags: IETF.RFC.`9293`.`3`.`1`.Control,
         window: UInt16,
         checksum: UInt16,
         urgentPointer: UInt16

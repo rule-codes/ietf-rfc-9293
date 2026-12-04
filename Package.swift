@@ -45,11 +45,11 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
-                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
-                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
-                .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
-                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
-                .product(name: "Binary", package: "binary", condition: .when(traits: ["Coder"])),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Cursor", package: "cursor"),
+                .product(name: "Parser", package: "parser"),
+                .product(name: "Serializer", package: "serializer"),
+                .product(name: "Binary", package: "binary"),
             ]
         ),
         .target(
@@ -72,10 +72,10 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
                 .product(name: "RFC 791 Standard Library Integration", package: "ietf-rfc-791"),
-                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
-                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
-                .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
-                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Cursor", package: "cursor"),
+                .product(name: "Parser", package: "parser"),
+                .product(name: "Serializer", package: "serializer"),
             ]
         ),
         .testTarget(

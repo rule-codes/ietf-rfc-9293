@@ -40,36 +40,8 @@ extension IETF.RFC.`9293` {
 
 extension IETF.RFC.`9293`.TCB {
 
-    public struct Socket: Hashable, Sendable {
-
-        public let address: IETF.RFC.`791`.IPv4.Address
-
-        public let port: IETF.RFC.`9293`.Port
-
-        public init(address: IETF.RFC.`791`.IPv4.Address, port: IETF.RFC.`9293`.Port) {
-            self.address = address
-            self.port = port
-        }
-    }
-}
-
-extension IETF.RFC.`9293`.TCB {
-
     public var connectionTuple: Connection {
         Connection(local: local, remote: remote)
-    }
-}
-
-extension IETF.RFC.`9293`.TCB {
-
-    public struct Connection: Hashable, Sendable {
-        public let local: Socket
-        public let remote: Socket
-
-        public init(local: Socket, remote: Socket) {
-            self.local = local
-            self.remote = remote
-        }
     }
 }
 
@@ -95,11 +67,5 @@ extension IETF.RFC.`9293`.TCB {
 extension IETF.RFC.`9293`.TCB: CustomStringConvertible {
     public var description: String {
         "TCB[\(state)] \(local.port)→\(remote.port) \(send) \(receive?.description ?? "RCV(--)")"
-    }
-}
-
-extension IETF.RFC.`9293`.TCB.Socket: CustomStringConvertible {
-    public var description: String {
-        "\(address):\(port)"
     }
 }
