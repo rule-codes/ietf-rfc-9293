@@ -1,6 +1,6 @@
 import IETF_RFC_9293
-import RFC_791
-import RFC_791_Standard_Library_Integration
+import IETF_RFC_791
+import IETF_RFC_791_Standard_Library_Integration
 import Testing
 
 @Suite

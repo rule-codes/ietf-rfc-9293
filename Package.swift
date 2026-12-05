@@ -44,7 +44,7 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 791", package: "ietf-rfc-791"),
+                .product(name: "IETF RFC 791", package: "ietf-rfc-791"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
@@ -70,8 +70,8 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 9293"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 791", package: "ietf-rfc-791"),
-                .product(name: "RFC 791 Standard Library Integration", package: "ietf-rfc-791"),
+                .product(name: "IETF RFC 791", package: "ietf-rfc-791"),
+                .product(name: "IETF RFC 791 Standard Library Integration", package: "ietf-rfc-791"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
