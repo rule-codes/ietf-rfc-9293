@@ -1,6 +1,6 @@
 # ietf-rfc-9293
 
-Use this package when you read or write TCP segments, or keep the bookkeeping of a TCP connection, as defined by RFC 9293. Start from `IETF.RFC.`9293`.Segment` for a segment on the wire, `IETF.RFC.`9293`.SequenceNumber` for sequence arithmetic, and `IETF.RFC.`9293`.TCB` for a connection's state and sequence variables. It doesn't run the state machine, retransmit or compute checksums. For UDP, use swift-rfc-768; IPv4 addresses come from swift-rfc-791.
+Use this package when you read or write TCP segments, or keep the bookkeeping of a TCP connection, as defined by RFC 9293. Start from `IETF.RFC.`9293`.Segment` for a segment on the wire, `IETF.RFC.`9293`.SequenceNumber` for sequence arithmetic, and `IETF.RFC.`9293`.TCB` for a connection's state and sequence variables. It doesn't run the state machine, retransmit or compute checksums. For UDP, use ietf-rfc-768; IPv4 addresses come from ietf-rfc-791.
 
 ## Laws
 
