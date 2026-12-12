@@ -1,0 +1,122 @@
+#if (os(macOS) || os(Linux)) && !DEBUG
+    import Benchmark
+    import Binary
+    import IETF_RFC_9293
+    import Testing
+
+    extension Allocations {
+        static let header = IETF.RFC.`9293`.`3`.`1`.Header(
+            sourcePort: .ftpData,
+            destinationPort: .ftpData,
+            sequenceNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            flags: .fin,
+            window: 1,
+            checksum: 1,
+            urgentPointer: 1
+        )
+
+        static let segment = IETF.RFC.`9293`.Segment(header: Self.header, data: [Byte(bitPattern: 1)])
+
+        static let options: [Byte] = [Byte(bitPattern: 1)]
+
+        static let receive = IETF.RFC.`9293`.`3`.`3`.Receive.Variables(
+            nxt: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            wnd: 1,
+            up: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            irs: IETF.RFC.`9293`.SequenceNumber(rawValue: 1)
+        )
+
+        static let send = IETF.RFC.`9293`.`3`.`3`.Send.Variables(
+            una: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            nxt: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            wnd: 1,
+            up: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            wl1: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            wl2: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+            iss: IETF.RFC.`9293`.SequenceNumber(rawValue: 1)
+        )
+
+        @Test
+        func `Header.description builds its message`() {
+            Self.record("IETF.RFC.9293.3.1.Header.description", expected: 4) {
+                Benchmark.consume(Self.header.description)
+            }
+        }
+
+        @Test
+        func `Segment.description builds its message`() {
+            Self.record("IETF.RFC.9293.Segment.description", expected: 4) {
+                Benchmark.consume(Self.segment.description)
+            }
+        }
+
+        @Test
+        func `Receive.Variables.description builds its message`() {
+            Self.record("IETF.RFC.9293.3.3.Receive.Variables.description", expected: 2) {
+                Benchmark.consume(Self.receive.description)
+            }
+        }
+
+        @Test
+        func `Send.Variables.description builds its message`() {
+            Self.record("IETF.RFC.9293.3.3.Send.Variables.description", expected: 2) {
+                Benchmark.consume(Self.send.description)
+            }
+        }
+
+        @Test
+        func `Header.init with options pads the options it keeps`() {
+            Self.record("IETF.RFC.9293.3.1.Header.init(sourcePort:destinationPort:sequenceNumber:acknowledgmentNumber:flags:window:checksum:urgentPointer:options:)", expected: 1) {
+                do {
+                    Benchmark.consume(
+                        try IETF.RFC.`9293`.`3`.`1`.Header(
+                            sourcePort: .ftpData,
+                            destinationPort: .ftpData,
+                            sequenceNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+                            acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+                            flags: .fin,
+                            window: 1,
+                            checksum: 1,
+                            urgentPointer: 1,
+                            options: Self.options
+                        )
+                    )
+                } catch {}
+            }
+        }
+
+        @Test
+        func `Header.serialize(_:into:) writes into the caller's buffer`() {
+            var buffer: [Byte] = []
+            buffer.reserveCapacity(128)
+            Self.record("IETF.RFC.9293.3.1.Header.serialize(_:into:)", expected: 0) {
+                buffer.removeAll(keepingCapacity: true)
+                IETF.RFC.`9293`.`3`.`1`.Header.serialize(Self.header, into: &buffer)
+                Benchmark.consume(buffer.count)
+            }
+        }
+
+        @Test
+        func `Segment.serialize(_:into:) writes into the caller's buffer`() {
+            var buffer: [Byte] = []
+            buffer.reserveCapacity(128)
+            Self.record("IETF.RFC.9293.Segment.serialize(_:into:)", expected: 0) {
+                buffer.removeAll(keepingCapacity: true)
+                IETF.RFC.`9293`.Segment.serialize(Self.segment, into: &buffer)
+                Benchmark.consume(buffer.count)
+            }
+        }
+
+        @Test
+        func `SequenceNumber.serialize(_:into:) writes into the caller's buffer`() {
+            var buffer: [Byte] = []
+            buffer.reserveCapacity(128)
+            Self.record("IETF.RFC.9293.SequenceNumber.serialize(_:into:)", expected: 0) {
+                buffer.removeAll(keepingCapacity: true)
+                IETF.RFC.`9293`.SequenceNumber.serialize(IETF.RFC.`9293`.SequenceNumber(rawValue: 1), into: &buffer)
+                Benchmark.consume(buffer.count)
+            }
+        }
+    }
+#endif

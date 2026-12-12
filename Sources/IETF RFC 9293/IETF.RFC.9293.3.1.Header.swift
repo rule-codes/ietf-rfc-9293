@@ -60,7 +60,11 @@ extension IETF.RFC.`9293`.`3`.`1` {
             urgentPointer: UInt16,
             options: [Byte]
         ) throws(Error) {
-            let padded = options + [Byte](repeating: Byte(bitPattern: 0), count: (4 - options.count % 4) % 4)
+            var padded = options
+            let padding = (4 - options.count % 4) % 4
+            if padding > 0 {
+                padded.append(contentsOf: repeatElement(Byte(bitPattern: 0), count: padding))
+            }
             let dataOffset: DataOffset
             do throws(DataOffset.Error) {
                 guard let headerLength = UInt8(exactly: 20 + padded.count) else { throw .valueTooLarge }
