@@ -29,6 +29,11 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-791", branch: "main", traits: ["Coder"]),
         .package(
+            url: "https://github.com/rule-codes/ietf-rfc-768",
+            branch: "main",
+            traits: [.trait(name: "Coder", condition: .when(traits: ["Coder"]))]
+        ),
+        .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main",
             traits: [.trait(name: "Serializer", condition: .when(traits: ["Coder"]))]
@@ -45,6 +50,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 791", package: "ietf-rfc-791"),
+                .product(name: "IETF RFC 768", package: "ietf-rfc-768"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
@@ -62,7 +68,8 @@ let package = Package(
         .target(
             name: "IETF RFC 9293 Foundation Integration",
             dependencies: [
-                .target(name: "IETF RFC 9293")
+                .target(name: "IETF RFC 9293"),
+                .product(name: "IETF RFC 768 Foundation Integration", package: "ietf-rfc-768"),
             ]
         ),
         .testTarget(
