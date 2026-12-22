@@ -69,3 +69,6 @@ extension IETF.RFC.`9293`.TCB: CustomStringConvertible {
         "TCB[\(state)] \(local.port)→\(remote.port) \(send) \(receive?.description ?? "RCV(--)")"
     }
 }
+
+extension IETF.RFC.`9293`.TCB: Swift.Equatable {}
+extension IETF.RFC.`9293`.TCB: Swift.Hashable {}
