@@ -1,15 +1,88 @@
 # ietf-rfc-9293
 
-Use this package when you read or write TCP segments, or keep the bookkeeping of a TCP connection, as defined by RFC 9293. Start from `IETF.RFC.`9293`.Segment` for a segment on the wire, `IETF.RFC.`9293`.SequenceNumber` for sequence arithmetic, and `IETF.RFC.`9293`.TCB` for a connection's state and sequence variables. It doesn't run the state machine, retransmit or compute checksums. For UDP, use ietf-rfc-768; IPv4 addresses come from ietf-rfc-791.
+Use this package when you read or write TCP segments, or keep the bookkeeping of a TCP connection, as defined by RFC 9293.
 
-## Laws
+Class: standard.
 
-- Sequence numbers add and subtract modulo 2^32. One number is less than another when it is less than half the space behind it. Two numbers exactly half the space apart are ordered by raw value, so the order is never ambiguous, but it is not transitive across the whole space. Compare numbers only within a window narrower than half the space, and don't sort them.
-- `IETF.RFC.`9293`.SequenceNumber.isWithin(left:right:)` includes both ends, and `IETF.RFC.`9293`.SequenceNumber.isBetween(left:right:)` excludes both.
-- SYN and FIN each take one sequence number, so a segment's sequence length is its data plus one for each of those flags.
-- The data offset counts the header in four-byte words, from 5 (20 bytes, no options) to 15 (60 bytes). It is written in the high four bits of its byte. The low four bits are written as zero and ignored when read.
-- Reading a header takes exactly the option bytes its data offset announces and keeps them as raw bytes. Reading a segment takes everything after the header as data. Each failed read puts the input back where it started.
-- Reading one option checks the declared length of the fixed-size kinds: 4 for maximum segment size, 3 for window scale, 2 for SACK permitted and 10 for timestamps. A SACK option must be 2 plus a multiple of 8. An unknown kind keeps its kind and payload. End of option list and no-operation are one byte with no length.
-- A connection may send data only in ESTABLISHED and CLOSE-WAIT, and receive data only in ESTABLISHED, FIN-WAIT-1 and FIN-WAIT-2.
-- Starting send variables from an initial send sequence number sets the unacknowledged number to it and the next number one past it, with a window of zero. Starting receive variables from an initial receive sequence number sets the next expected number one past it.
-- With `RFC 9293 Foundation Integration`, ports, sequence numbers, data offsets and flags encode as their numbers, and a connection state as its RFC name, such as `SYN-SENT`. Decoding checks the data offset range and refuses an unknown state name.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-9293", branch: "main")`
+- `.product(name: "IETF RFC 9293", package: "ietf-rfc-9293")`
+- `.product(name: "IETF RFC 9293 Standard Library Integration", package: "ietf-rfc-9293")`
+- `.product(name: "IETF RFC 9293 Foundation Integration", package: "ietf-rfc-9293")`
+
+## Products
+
+- `IETF RFC 9293` (library)
+- `IETF RFC 9293 Standard Library Integration` (library)
+- `IETF RFC 9293 Foundation Integration` (library)
+
+## Traits
+
+- `Coder`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_9293
+
+- `IETF.RFC.9293` (enum)
+- `IETF.RFC.9293.3` (enum)
+- `IETF.RFC.9293.3.1` (enum)
+- `IETF.RFC.9293.3.1.Control` (struct)
+- `IETF.RFC.9293.3.1.Control.Coder` (struct)
+- `IETF.RFC.9293.3.1.Control.Coder.Failure` (typealias)
+- `IETF.RFC.9293.3.1.Control.Coder.Output` (typealias)
+- `IETF.RFC.9293.3.1.Control.Error` (enum)
+- `IETF.RFC.9293.3.1.DataOffset` (struct)
+- `IETF.RFC.9293.3.1.DataOffset.Coder` (struct)
+- `IETF.RFC.9293.3.1.DataOffset.Coder.Failure` (typealias)
+- `IETF.RFC.9293.3.1.DataOffset.Coder.Output` (typealias)
+- `IETF.RFC.9293.3.1.DataOffset.Error` (enum)
+- `IETF.RFC.9293.3.1.Header` (struct)
+- `IETF.RFC.9293.3.1.Header.Coder` (struct)
+- `IETF.RFC.9293.3.1.Header.Coder.Failure` (typealias)
+- `IETF.RFC.9293.3.1.Header.Coder.Output` (typealias)
+- `IETF.RFC.9293.3.1.Header.Error` (enum)
+- `IETF.RFC.9293.3.2` (enum)
+- `IETF.RFC.9293.3.2.Option` (enum)
+- `IETF.RFC.9293.3.2.Option.Coder` (struct)
+- `IETF.RFC.9293.3.2.Option.Coder.Failure` (typealias)
+- `IETF.RFC.9293.3.2.Option.Coder.Output` (typealias)
+- `IETF.RFC.9293.3.2.Option.Error` (enum)
+- `IETF.RFC.9293.3.2.Option.Kind` (enum)
+- `IETF.RFC.9293.3.2.SACK` (enum)
+- `IETF.RFC.9293.3.2.SACK.Block` (struct)
+- `IETF.RFC.9293.3.3` (enum)
+- `IETF.RFC.9293.3.3.Receive` (enum)
+- `IETF.RFC.9293.3.3.Receive.Variables` (struct)
+- `IETF.RFC.9293.3.3.Send` (enum)
+- `IETF.RFC.9293.3.3.Send.Variables` (struct)
+- `IETF.RFC.9293.3.3.State` (enum)
+- `IETF.RFC.9293.Port` (typealias)
+- `IETF.RFC.9293.Segment` (struct)
+- `IETF.RFC.9293.Segment.Coder` (struct)
+- `IETF.RFC.9293.Segment.Coder.Failure` (typealias)
+- `IETF.RFC.9293.Segment.Coder.Output` (typealias)
+- `IETF.RFC.9293.Segment.Error` (enum)
+- `IETF.RFC.9293.SequenceNumber` (struct)
+- `IETF.RFC.9293.SequenceNumber.Coder` (struct)
+- `IETF.RFC.9293.SequenceNumber.Coder.Failure` (typealias)
+- `IETF.RFC.9293.SequenceNumber.Coder.Output` (typealias)
+- `IETF.RFC.9293.SequenceNumber.Error` (enum)
+- `IETF.RFC.9293.TCB` (struct)
+- `IETF.RFC.9293.TCB.Connection` (struct)
+- `IETF.RFC.9293.TCB.Socket` (struct)
+
+### IETF_RFC_9293_Foundation_Integration
+
+- `IETF.RFC.9293.3.2.SACK.Block.CodingKeys` (enum)
