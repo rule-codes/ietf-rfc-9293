@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension IETF.RFC.`9293`.`3`.`3`.Send {
 
+    @Memberwise
     public struct Variables: Hashable, Sendable {
 
         public var una: IETF.RFC.`9293`.SequenceNumber
@@ -15,24 +18,6 @@ extension IETF.RFC.`9293`.`3`.`3`.Send {
         public var wl2: IETF.RFC.`9293`.SequenceNumber
 
         public let iss: IETF.RFC.`9293`.SequenceNumber
-
-        public init(
-            una: IETF.RFC.`9293`.SequenceNumber,
-            nxt: IETF.RFC.`9293`.SequenceNumber,
-            wnd: UInt16,
-            up: IETF.RFC.`9293`.SequenceNumber,
-            wl1: IETF.RFC.`9293`.SequenceNumber,
-            wl2: IETF.RFC.`9293`.SequenceNumber,
-            iss: IETF.RFC.`9293`.SequenceNumber
-        ) {
-            self.una = una
-            self.nxt = nxt
-            self.wnd = wnd
-            self.up = up
-            self.wl1 = wl1
-            self.wl2 = wl2
-            self.iss = iss
-        }
 
         public init(iss: IETF.RFC.`9293`.SequenceNumber) {
             self.una = iss
