@@ -66,7 +66,13 @@ extension IETF.RFC.`9293`.TCB {
 
 extension IETF.RFC.`9293`.TCB: CustomStringConvertible {
     public var description: String {
-        "TCB[\(state)] \(local.port)→\(remote.port) \(send) \(receive?.description ?? "RCV(--)")"
+        var description = "TCB[\(state)] \(local.port)→\(remote.port) \(send) "
+        if let receive {
+            receive.write(to: &description)
+        } else {
+            description.write("RCV(--)")
+        }
+        return description
     }
 }
 

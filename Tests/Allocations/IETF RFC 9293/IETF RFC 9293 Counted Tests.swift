@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Binary
+    import IETF_RFC_791
     import IETF_RFC_9293
     import Testing
 
@@ -51,17 +52,48 @@
             }
         }
 
+        // CEILING: A description is one string, which grows to the size of its text.
         @Test
         func `Receive.Variables.description builds its message`() {
-            Self.record("IETF.RFC.`9293`.`3`.`3`.Receive.Variables.description", expected: 2) {
+            Self.record("IETF.RFC.`9293`.`3`.`3`.Receive.Variables.description", expected: 1) {
                 Benchmark.consume(Self.receive.description)
             }
         }
 
         @Test
         func `Send.Variables.description builds its message`() {
-            Self.record("IETF.RFC.`9293`.`3`.`3`.Send.Variables.description", expected: 2) {
+            Self.record("IETF.RFC.`9293`.`3`.`3`.Send.Variables.description", expected: 1) {
                 Benchmark.consume(Self.send.description)
+            }
+        }
+
+        // CEILING: Writing into an empty string makes its storage.
+        @Test
+        func `Receive.Variables.write(to:) writes into the caller's string`() {
+            Self.record("IETF.RFC.`9293`.`3`.`3`.Receive.Variables.write(to:)", expected: 1) {
+                var text = ""
+                Self.receive.write(to: &text)
+                Benchmark.consume(text)
+            }
+        }
+
+        // CEILING: Writing into an empty string makes its storage.
+        @Test
+        func `Send.Variables.write(to:) writes into the caller's string`() {
+            Self.record("IETF.RFC.`9293`.`3`.`3`.Send.Variables.write(to:)", expected: 1) {
+                var text = ""
+                Self.send.write(to: &text)
+                Benchmark.consume(text)
+            }
+        }
+
+        // CEILING: The one string grows three times to the size of its text; no capacity is counted by hand.
+        @Test
+        func `TCB.description writes its parts into one string`() {
+            let socket = IETF.RFC.`9293`.TCB.Socket(address: .loopback, port: .ftpData)
+            let block = IETF.RFC.`9293`.TCB(local: socket, remote: socket, state: .established, send: Self.send, receive: Self.receive)
+            Self.record("IETF.RFC.`9293`.TCB.description", expected: 3) {
+                Benchmark.consume(block.description)
             }
         }
 

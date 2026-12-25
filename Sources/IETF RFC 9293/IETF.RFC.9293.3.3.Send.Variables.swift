@@ -50,8 +50,24 @@ extension IETF.RFC.`9293`.`3`.`3`.Send.Variables {
     }
 }
 
+extension IETF.RFC.`9293`.`3`.`3`.Send.Variables: TextOutputStreamable {
+    public func write(to target: inout some TextOutputStream) {
+        target.write("SND(UNA=")
+        target.write(una.description)
+        target.write(" NXT=")
+        target.write(nxt.description)
+        target.write(" WND=")
+        target.write(wnd.description)
+        target.write(" ISS=")
+        target.write(iss.description)
+        target.write(")")
+    }
+}
+
 extension IETF.RFC.`9293`.`3`.`3`.Send.Variables: CustomStringConvertible {
     public var description: String {
-        "SND(UNA=\(una) NXT=\(nxt) WND=\(wnd) ISS=\(iss))"
+        var description = ""
+        write(to: &description)
+        return description
     }
 }

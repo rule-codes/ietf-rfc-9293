@@ -42,8 +42,22 @@ extension IETF.RFC.`9293`.`3`.`3`.Receive.Variables {
     }
 }
 
+extension IETF.RFC.`9293`.`3`.`3`.Receive.Variables: TextOutputStreamable {
+    public func write(to target: inout some TextOutputStream) {
+        target.write("RCV(NXT=")
+        target.write(nxt.description)
+        target.write(" WND=")
+        target.write(wnd.description)
+        target.write(" IRS=")
+        target.write(irs.description)
+        target.write(")")
+    }
+}
+
 extension IETF.RFC.`9293`.`3`.`3`.Receive.Variables: CustomStringConvertible {
     public var description: String {
-        "RCV(NXT=\(nxt) WND=\(wnd) IRS=\(irs))"
+        var description = ""
+        write(to: &description)
+        return description
     }
 }
