@@ -1,8 +1,10 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Binary
+    import Coder
     import IETF_RFC_791
     import IETF_RFC_9293
+    import Parser
     import Testing
 
     extension Allocations {
@@ -148,6 +150,45 @@
                 buffer.removeAll(keepingCapacity: true)
                 IETF.RFC.`9293`.SequenceNumber.serialize(IETF.RFC.`9293`.SequenceNumber(rawValue: 1), into: &buffer)
                 Benchmark.consume(buffer.count)
+            }
+        }
+
+        // CEILING: The options a header keeps are one array.
+        @Test
+        func `Header.Coder.parse(_:) reads the options into one array`() throws {
+            var wire: [Byte] = []
+            IETF.RFC.`9293`.`3`.`1`.Header.serialize(
+                try IETF.RFC.`9293`.`3`.`1`.Header(
+                    sourcePort: .ftpData,
+                    destinationPort: .ftpData,
+                    sequenceNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+                    acknowledgmentNumber: IETF.RFC.`9293`.SequenceNumber(rawValue: 1),
+                    flags: .fin,
+                    window: 1,
+                    checksum: 1,
+                    urgentPointer: 1,
+                    options: [Byte](repeating: Byte(bitPattern: 1), count: 40)
+                ),
+                into: &wire
+            )
+            Self.record("IETF.RFC.`9293`.`3`.`1`.Header.Coder.parse(_:)", expected: 1) {
+                var input = wire[...]
+                do {
+                    Benchmark.consume(try IETF.RFC.`9293`.`3`.`1`.Header.coder.parse(&input))
+                } catch {}
+            }
+        }
+
+        // CEILING: The data a segment keeps is one array.
+        @Test
+        func `Segment.Coder.parse(_:) reads the data into one array`() {
+            var wire: [Byte] = []
+            IETF.RFC.`9293`.Segment.serialize(Self.segment, into: &wire)
+            Self.record("IETF.RFC.`9293`.Segment.Coder.parse(_:)", expected: 1) {
+                var input = wire[...]
+                do {
+                    Benchmark.consume(try IETF.RFC.`9293`.Segment.coder.parse(&input))
+                } catch {}
             }
         }
     }

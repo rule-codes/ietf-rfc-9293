@@ -58,11 +58,7 @@
                 dataOffset = try IETF.RFC.`9293`.`3`.`1`.DataOffset.Coder<Input, Buffer>().parse(&input)
             } catch {
                 input.seek(to: start)
-                switch error {
-                case .insufficientBytes: throw .insufficientBytes
-                case .valueTooSmall, .notAligned: throw .dataOffsetTooSmall
-                case .valueTooLarge: throw .dataOffsetTooLarge
-                }
+                throw error == .insufficientBytes ? .insufficientBytes : .dataOffsetTooSmall
             }
 
             let flags: IETF.RFC.`9293`.`3`.`1`.Control
@@ -79,7 +75,7 @@
 
             var options: [Byte] = []
             options.reserveCapacity(dataOffset.optionsLength)
-            for _ in 0..<dataOffset.optionsLength {
+            while options.count < dataOffset.optionsLength {
                 guard let byte = input.next() else {
                     input.seek(to: start)
                     throw .insufficientBytes

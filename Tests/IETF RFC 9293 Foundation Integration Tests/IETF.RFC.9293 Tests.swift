@@ -73,4 +73,22 @@ struct `IETF.RFC.9293 Tests` {
             try JSONDecoder().decode(IETF.RFC.`9293`.`3`.`2`.SACK.Block.self, from: encoded) == block
         )
     }
+
+    @Test
+    func `a state the specification does not name is rejected`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(IETF.RFC.`9293`.`3`.`3`.State.self, from: Data(#""OPEN""#.utf8))
+        }
+    }
+
+    @Test
+    func `a selective acknowledgment block names its two edges`() throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        let encoded = try encoder.encode(
+            IETF.RFC.`9293`.`3`.`2`.SACK.Block(leftEdge: .init(rawValue: 1000), rightEdge: .init(rawValue: 2000))
+        )
+
+        #expect(String(decoding: encoded, as: UTF8.self) == #"{"leftEdge":1000,"rightEdge":2000}"#)
+    }
 }

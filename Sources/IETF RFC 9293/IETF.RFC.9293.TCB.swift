@@ -70,7 +70,7 @@ extension IETF.RFC.`9293`.TCB: CustomStringConvertible {
         if let receive {
             receive.write(to: &description)
         } else {
-            description.write("RCV(--)")
+            description += "RCV(--)"
         }
         return description
     }

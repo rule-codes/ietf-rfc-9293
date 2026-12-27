@@ -8,7 +8,7 @@ extension IETF.RFC.`9293` {
 
     public static let mslSeconds: UInt32 = 120
 
-    public static let timeWaitDurationSeconds: UInt32 = 2 * mslSeconds
+    public static let timeWaitDurationSeconds: UInt32 = 2 &* mslSeconds
 
     public static let defaultMSSIPv4: UInt16 = 536
 

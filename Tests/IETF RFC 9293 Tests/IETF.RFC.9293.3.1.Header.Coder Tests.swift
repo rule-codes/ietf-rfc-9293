@@ -161,5 +161,58 @@
             #expect(input.count == 28)
             #expect(try IETF.RFC.`9293`.`3`.`1`.Header.coder.parse(&input) == header)
         }
+
+        static let octets = bytes(
+            0x1F,
+            0x90,
+            0x01,
+            0xBB,
+            0x01,
+            0x02,
+            0x03,
+            0x04,
+            0x05,
+            0x06,
+            0x07,
+            0x08,
+            0x60,
+            0x18,
+            0x12,
+            0x34,
+            0x56,
+            0x78,
+            0x9A,
+            0xBC,
+            0x02,
+            0x04,
+            0x05,
+            0xB4
+        )
+
+        @Test
+        func `every field stands at its place in the header`() throws {
+            var input = Self.octets[...]
+            let header = try IETF.RFC.`9293`.`3`.`1`.Header.coder.parse(&input)
+
+            #expect(header.sourcePort == 8080)
+            #expect(header.destinationPort == .https)
+            #expect(header.sequenceNumber.rawValue == 0x0102_0304)
+            #expect(header.acknowledgmentNumber.rawValue == 0x0506_0708)
+            #expect(header.dataOffset.rawValue == 6)
+            #expect(header.flags == [.psh, .ack])
+            #expect(header.window == 0x1234)
+            #expect(header.checksum == 0x5678)
+            #expect(header.urgentPointer == 0x9ABC)
+            #expect(try IETF.RFC.`9293`.`3`.`1`.Header.coder.serialize(header) == Self.octets)
+        }
+
+        @Test(arguments: 0..<24)
+        func `a header cut short anywhere is rejected and the cursor restored`(_ count: Int) {
+            var input = Self.octets.prefix(count)
+            #expect(throws: IETF.RFC.`9293`.`3`.`1`.Header.Error.insufficientBytes) {
+                try IETF.RFC.`9293`.`3`.`1`.Header.coder.parse(&input)
+            }
+            #expect(input == Self.octets.prefix(count))
+        }
     }
 #endif

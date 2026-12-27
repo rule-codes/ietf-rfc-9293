@@ -23,16 +23,13 @@
         public typealias Failure = IETF.RFC.`9293`.Segment.Error
 
         public borrowing func parse(_ input: inout Input) throws(Failure) -> Output {
-            let start = input.checkpoint
-
             let header: IETF.RFC.`9293`.`3`.`1`.Header
             do throws(IETF.RFC.`9293`.`3`.`1`.Header.Error) {
                 header = try IETF.RFC.`9293`.`3`.`1`.Header.Coder<Input, Buffer>().parse(&input)
             } catch {
-                input.seek(to: start)
                 switch error {
                 case .insufficientBytes: throw .insufficientBytes
-                case .dataOffsetTooSmall, .dataOffsetTooLarge, .optionsTooLong: throw .invalidDataOffset
+                case .dataOffsetTooSmall, .optionsTooLong: throw .invalidDataOffset
                 }
             }
 

@@ -42,4 +42,17 @@ struct `IETF.RFC.9293.3.3.State Tests` {
         #expect(IETF.RFC.`9293`.`3`.`3`.State.timeWait.isClosing)
         #expect(!IETF.RFC.`9293`.`3`.`3`.State.established.isClosing)
     }
+
+    @Test
+    func `each question about a connection is answered yes by exactly these states`() {
+        typealias State = IETF.RFC.`9293`.`3`.`3`.State
+
+        #expect(State.allCases.filter(\.canSendData) == [.established, .closeWait])
+        #expect(State.allCases.filter(\.canReceiveData) == [.established, .finWait1, .finWait2])
+        #expect(
+            State.allCases.filter(\.isSynchronized)
+                == [.established, .finWait1, .finWait2, .closeWait, .closing, .lastAck, .timeWait]
+        )
+        #expect(State.allCases.filter(\.isClosing) == [.finWait1, .finWait2, .closing, .lastAck, .timeWait])
+    }
 }

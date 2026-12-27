@@ -38,19 +38,11 @@ extension IETF.RFC.`9293`.Segment {
     }
 
     public var nextSequenceNumber: IETF.RFC.`9293`.SequenceNumber {
-        var seq = header.sequenceNumber + UInt32(data.count)
-
-        if header.flags.contains(.syn) { seq += 1 }
-        if header.flags.contains(.fin) { seq += 1 }
-
-        return seq
+        header.sequenceNumber + UInt32(truncatingIfNeeded: segmentLength)
     }
 
-    public var segmentLength: UInt32 {
-        var len = UInt32(data.count)
-        if header.flags.contains(.syn) { len += 1 }
-        if header.flags.contains(.fin) { len += 1 }
-        return len
+    public var segmentLength: Int {
+        data.count + (header.flags.contains(.syn) ? 1 : 0) + (header.flags.contains(.fin) ? 1 : 0)
     }
 }
 

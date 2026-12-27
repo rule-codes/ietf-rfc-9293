@@ -106,4 +106,48 @@ struct `IETF.RFC.9293.3.1.Header Tests` {
 
         #expect(header.description == "TCP 12345 → 443 [ACK|SYN] seq=1000 ack=2000 win=32768")
     }
+
+    @Test(arguments: 0...40)
+    func `options up to ten words are kept and padded with zeros to a whole word`(_ count: Int) throws {
+        let options = [Byte](repeating: Byte(bitPattern: 0x01), count: count)
+        let header = try IETF.RFC.`9293`.`3`.`1`.Header(
+            sourcePort: 8080,
+            destinationPort: .http,
+            sequenceNumber: .init(rawValue: 12345),
+            acknowledgmentNumber: .init(rawValue: 0),
+            flags: [.syn],
+            window: 65535,
+            checksum: 0,
+            urgentPointer: 0,
+            options: options
+        )
+
+        let padding = [0, 3, 2, 1][count % 4]
+        #expect(header.options == options + [Byte](repeating: Byte(bitPattern: 0), count: padding))
+        #expect(header.dataOffset.optionsLength == count + padding)
+    }
+
+    @Test
+    func `options too long for any header length are rejected`() {
+        #expect(throws: IETF.RFC.`9293`.`3`.`1`.Header.Error.optionsTooLong) {
+            try IETF.RFC.`9293`.`3`.`1`.Header(
+                sourcePort: 8080,
+                destinationPort: .http,
+                sequenceNumber: .init(rawValue: 12345),
+                acknowledgmentNumber: .init(rawValue: 0),
+                flags: [.syn],
+                window: 65535,
+                checksum: 0,
+                urgentPointer: 0,
+                options: [Byte](repeating: Byte(bitPattern: 0x01), count: 256)
+            )
+        }
+    }
+
+    @Test
+    func `each error says which rule the header breaks`() {
+        #expect(IETF.RFC.`9293`.`3`.`1`.Header.Error.insufficientBytes.description == "TCP header requires at least 20 bytes")
+        #expect(IETF.RFC.`9293`.`3`.`1`.Header.Error.dataOffsetTooSmall.description == "Data offset must be at least 5 (20 bytes)")
+        #expect(IETF.RFC.`9293`.`3`.`1`.Header.Error.optionsTooLong.description == "TCP options cannot exceed 40 bytes")
+    }
 }

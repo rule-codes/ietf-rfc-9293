@@ -38,4 +38,14 @@ struct `IETF.RFC.9293.3.1.Control Tests` {
         #expect(flags.description == "ACK|SYN")
         #expect(IETF.RFC.`9293`.`3`.`1`.Control.none.description == "none")
     }
+
+    @Test
+    func `every flag reads back by name from the highest bit down`() {
+        #expect(IETF.RFC.`9293`.`3`.`1`.Control(rawValue: 0xFF).description == "CWR|ECE|URG|ACK|PSH|RST|SYN|FIN")
+    }
+
+    @Test
+    func `an error says how many octets the control field needs`() {
+        #expect(IETF.RFC.`9293`.`3`.`1`.Control.Error.insufficientBytes.description == "Control bits require 1 byte")
+    }
 }

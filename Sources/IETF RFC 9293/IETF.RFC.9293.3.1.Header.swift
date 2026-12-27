@@ -61,9 +61,8 @@ extension IETF.RFC.`9293`.`3`.`1` {
             options: [Byte]
         ) throws(Error) {
             var padded = options
-            let padding = (4 - options.count % 4) % 4
-            if padding > 0 {
-                padded.append(contentsOf: repeatElement(Byte(bitPattern: 0), count: padding))
+            while !padded.count.isMultiple(of: 4) {
+                padded.append(Byte(bitPattern: 0))
             }
             let dataOffset: DataOffset
             do throws(DataOffset.Error) {

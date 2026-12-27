@@ -86,5 +86,64 @@
             }
             #expect(input.count == 3)
         }
+
+        @Test
+        func `each longer option writes its kind, its length and its values in network order`() throws {
+            let blocks: [IETF.RFC.`9293`.`3`.`2`.SACK.Block] = [
+                .init(leftEdge: .init(rawValue: 0x0102_0304), rightEdge: .init(rawValue: 0x0506_0708))
+            ]
+
+            #expect(try IETF.RFC.`9293`.`3`.`2`.Option.coder.serialize(.sackPermitted) == bytes(0x04, 0x02))
+            #expect(
+                try IETF.RFC.`9293`.`3`.`2`.Option.coder.serialize(.sack(blocks))
+                    == bytes(0x05, 0x0A, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08)
+            )
+            #expect(
+                try IETF.RFC.`9293`.`3`.`2`.Option.coder.serialize(.timestamps(value: 0x0102_0304, echoReply: 0x0506_0708))
+                    == bytes(0x08, 0x0A, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08)
+            )
+        }
+
+        @Test
+        func `an option takes its own octets and leaves the rest`() throws {
+            let block = IETF.RFC.`9293`.`3`.`2`.SACK.Block(
+                leftEdge: .init(rawValue: 1),
+                rightEdge: .init(rawValue: 2)
+            )
+            let options: [IETF.RFC.`9293`.`3`.`2`.Option] = [
+                .sackPermitted, .sack([]), .sack([block, block]), .timestamps(value: 3, echoReply: 4),
+                .windowScale(5), .unknown(kind: 99, data: []), .noOperation,
+            ]
+            var input = try options.flatMap { try IETF.RFC.`9293`.`3`.`2`.Option.coder.serialize($0) }[...]
+
+            for option in options {
+                #expect(try IETF.RFC.`9293`.`3`.`2`.Option.coder.parse(&input) == option)
+            }
+            #expect(input.isEmpty)
+        }
+
+        @Test(arguments: [
+            bytes(0x02, 0x03, 0x05, 0xB4), bytes(0x03, 0x04, 0x07, 0x00), bytes(0x04, 0x03, 0x00),
+            bytes(0x05, 0x01, 0x00), bytes(0x05, 0x03, 0x00), bytes(0x08, 0x09, 0x00), bytes(0x63, 0x01, 0x00),
+        ])
+        func `a length the kind does not allow is rejected and the cursor restored`(_ octets: [Byte]) {
+            var input = octets[...]
+            #expect(throws: IETF.RFC.`9293`.`3`.`2`.Option.Error.invalidLength) {
+                try IETF.RFC.`9293`.`3`.`2`.Option.coder.parse(&input)
+            }
+            #expect(input == octets[...])
+        }
+
+        @Test(arguments: [
+            bytes(), bytes(0x02), bytes(0x03, 0x03), bytes(0x04), bytes(0x05), bytes(0x05, 0x0A, 0x00, 0x00, 0x00, 0x01),
+            bytes(0x08, 0x0A, 0x00), bytes(0x63), bytes(0x63, 0x04, 0xAA),
+        ])
+        func `an option cut short is rejected and the cursor restored`(_ octets: [Byte]) {
+            var input = octets[...]
+            #expect(throws: IETF.RFC.`9293`.`3`.`2`.Option.Error.insufficientBytes) {
+                try IETF.RFC.`9293`.`3`.`2`.Option.coder.parse(&input)
+            }
+            #expect(input == octets[...])
+        }
     }
 #endif

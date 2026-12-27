@@ -54,4 +54,29 @@ struct `IETF.RFC.9293.SequenceNumber Tests` {
         let later = IETF.RFC.`9293`.SequenceNumber(rawValue: 1500)
         #expect(later - earlier == 500)
     }
+
+    @Test
+    func `a window holds its edges and what lies between holds neither`() {
+        let left = IETF.RFC.`9293`.SequenceNumber(rawValue: 100)
+        let right = IETF.RFC.`9293`.SequenceNumber(rawValue: 200)
+
+        #expect(left.isWithin(left: left, right: right))
+        #expect(right.isWithin(left: left, right: right))
+        #expect(!right.isBetween(left: left, right: right))
+        #expect(!IETF.RFC.`9293`.SequenceNumber(rawValue: 201).isWithin(left: left, right: right))
+        #expect(!IETF.RFC.`9293`.SequenceNumber(rawValue: 201).isBetween(left: left, right: right))
+    }
+
+    @Test
+    func `a sequence number advances in place`() {
+        var sequenceNumber = IETF.RFC.`9293`.SequenceNumber(rawValue: UInt32.max)
+        sequenceNumber += 2
+        #expect(sequenceNumber.rawValue == 1)
+    }
+
+    @Test
+    func `a sequence number reads back as its number and its error says what is missing`() {
+        #expect(IETF.RFC.`9293`.SequenceNumber(rawValue: 12345).description == "12345")
+        #expect(IETF.RFC.`9293`.SequenceNumber.Error.insufficientBytes.description == "Sequence number requires 4 bytes")
+    }
 }

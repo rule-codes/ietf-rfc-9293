@@ -54,4 +54,21 @@ struct `IETF.RFC.9293.Segment Tests` {
         #expect(finish.segmentLength == 2)
         #expect(finish.nextSequenceNumber == .init(rawValue: 1002))
     }
+
+    @Test
+    func `the next sequence number wraps around the end of the number space`() {
+        let segment = IETF.RFC.`9293`.Segment(
+            header: Self.header(flags: [.syn, .fin], sequenceNumber: .init(rawValue: .max)),
+            data: [Byte(bitPattern: 0x41), Byte(bitPattern: 0x42), Byte(bitPattern: 0x43)]
+        )
+
+        #expect(segment.segmentLength == 5)
+        #expect(segment.nextSequenceNumber == .init(rawValue: 4))
+    }
+
+    @Test
+    func `each error says what is wrong with the segment`() {
+        #expect(IETF.RFC.`9293`.Segment.Error.insufficientBytes.description == "Not enough bytes to read a TCP segment")
+        #expect(IETF.RFC.`9293`.Segment.Error.invalidDataOffset.description == "Invalid data offset in the TCP header")
+    }
 }

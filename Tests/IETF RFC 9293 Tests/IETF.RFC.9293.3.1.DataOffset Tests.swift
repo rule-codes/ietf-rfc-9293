@@ -53,4 +53,28 @@ struct `IETF.RFC.9293.3.1.DataOffset Tests` {
             try IETF.RFC.`9293`.`3`.`1`.DataOffset.fromHeaderLength(30)
         }
     }
+
+    @Test(arguments: [(UInt8(20), UInt8(5)), (UInt8(60), UInt8(15))])
+    func `the shortest and the longest header length are accepted`(_ length: UInt8, _ words: UInt8) throws {
+        #expect(try IETF.RFC.`9293`.`3`.`1`.DataOffset.fromHeaderLength(length).rawValue == words)
+        #expect(try IETF.RFC.`9293`.`3`.`1`.DataOffset(rawValue: words).headerLength == Int(length))
+    }
+
+    @Test
+    func `a header length outside twenty to sixty octets is rejected`() {
+        #expect(throws: IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.valueTooSmall) {
+            try IETF.RFC.`9293`.`3`.`1`.DataOffset.fromHeaderLength(16)
+        }
+        #expect(throws: IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.valueTooLarge) {
+            try IETF.RFC.`9293`.`3`.`1`.DataOffset.fromHeaderLength(64)
+        }
+    }
+
+    @Test
+    func `each error says which rule the data offset breaks`() {
+        #expect(IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.insufficientBytes.description == "Data offset requires 1 byte")
+        #expect(IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.valueTooSmall.description == "Data offset must be at least 5 (20 bytes)")
+        #expect(IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.valueTooLarge.description == "Data offset cannot exceed 15 (60 bytes)")
+        #expect(IETF.RFC.`9293`.`3`.`1`.DataOffset.Error.notAligned.description == "Header length must be a multiple of 4 bytes")
+    }
 }
